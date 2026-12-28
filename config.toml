@@ -1,0 +1,27 @@
+# Lotniska wylotu. dojazd = szacunkowy koszt dojazdu z Lublina tam i z powrotem (zł/os.) - popraw pod siebie.
+[origins]
+LUZ = { nazwa = "Lublin", dojazd = 0 }
+WAW = { nazwa = "Warszawa Chopina", dojazd = 100 }
+WMI = { nazwa = "Warszawa Modlin", dojazd = 120 }
+RZE = { nazwa = "Rzeszów", dojazd = 120 }
+KRK = { nazwa = "Kraków", dojazd = 160 }
+
+[szukanie]
+miesiace_naprzod = 6
+min_nocy = 3
+max_nocy = 21
+
+# Okazja = cena w dwie strony (zł/os., BEZ dojazdu) nie wyższa niż próg dla danej odległości.
+[progi]
+blisko = 250     # do 2500 km
+srednio = 700    # 2500-5000 km
+daleko = 2300    # powyżej 5000 km
+
+# Wymarzone kierunki z własnym progiem (kod IATA miasta = cena). Przykład: TYO = 2800
+[marzenia]
+
+[weryfikacja]
+# Działa tylko z kluczem SERPAPI_KEY (darmowy plan: 250 zapytań/mies.)
+max_na_przebieg = 3
+max_w_miesiacu = 240
+tolerancja = 0.15   # o ile cena w Google Flights może być wyższa od tej z cache

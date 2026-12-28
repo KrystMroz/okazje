@@ -1,0 +1,4 @@
+.env
+public/
+*.log
+__pycache__/

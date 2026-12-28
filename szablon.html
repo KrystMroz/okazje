@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Okazje dla ekipy</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--fg:#16202a;--mut:#5d6b78;--acc:#0b6bcb}
+@media(prefers-color-scheme:dark){:root{--bg:#10161d;--card:#1a232d;--fg:#e8edf2;--mut:#9aa8b5;--acc:#68b0ff}}
+body{margin:0 auto;max-width:640px;padding:16px;font:16px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+h1{margin:0;font-size:1.5rem}small{color:var(--mut)}
+.f{display:flex;gap:8px;margin:14px 0}select,input{flex:1;min-width:0;padding:10px;font:inherit;border-radius:8px;border:1px solid var(--mut);background:var(--card);color:var(--fg)}
+article{background:var(--card);border-radius:12px;padding:14px;margin-bottom:10px}
+article b{font-size:1.1rem}.p{float:right;font-weight:700;color:var(--acc)}a{color:var(--acc)}
+</style></head><body>
+<h1>✈️ Okazje dla ekipy</h1><small>Aktualizacja: __STAMP__</small>
+<div class="f"><select id="o" aria-label="Lotnisko"><option value="">Każde lotnisko</option></select>
+<input id="m" type="number" inputmode="numeric" aria-label="Budżet" placeholder="Budżet (zł)"></div>
+<div id="list"></div>
+<script>
+const D=__DATA__, o=document.getElementById('o'), m=document.getElementById('m'), list=document.getElementById('list');
+const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
+[...new Set(D.map(d=>d.skad_nazwa))].forEach(n=>o.append(el('option',n)));
+function draw(){
+  list.replaceChildren();
+  const r=D.filter(d=>(!o.value||d.skad_nazwa===o.value)&&(!m.value||d.razem<=+m.value));
+  if(!r.length)list.append(el('p','Brak okazji dla tych filtrów.'));
+  for(const d of r){
+    const a=el('article');
+    a.append(el('span',d.cena+' zł','p'),el('b',d.skad_nazwa+' → '+d.dokad),
+      el('div',d.wylot+' – '+d.powrot+' · '+d.noce+' nocy · '+(d.przesiadki?'przesiadki: '+d.przesiadki:'bezpośrednio')),
+      el('small','z dojazdem ok. '+d.razem+' zł · '+(d.status==='potwierdzone'?'✅ sprawdzone':'⚠️ z cache')));
+    if(d.link.startsWith('https://')){const l=el('a',' · Zobacz lot');l.href=d.link;l.target='_blank';l.rel='noopener';a.append(l)}
+    list.append(a);
+  }
+}
+o.onchange=m.oninput=draw;draw();
+</script></body></html>
