@@ -39,12 +39,47 @@
    "cena": 368,
    "wylot": "2027-01-09",
    "status": "niepotwierdzone"
+  },
+  "WMI-STO-2027-02-14-2027-02-18": {
+   "cena": 133,
+   "wylot": "2027-02-14",
+   "status": "niepotwierdzone"
+  },
+  "WMI-AGP-2027-03-30-2027-04-06": {
+   "cena": 365,
+   "wylot": "2027-03-30",
+   "status": "potwierdzone"
+  },
+  "WMI-MIL-2027-01-25-2027-01-29": {
+   "cena": 135,
+   "wylot": "2027-01-25",
+   "status": "niepotwierdzone"
+  },
+  "WAW-TIA-2027-01-16-2027-01-22": {
+   "cena": 136,
+   "wylot": "2027-01-16",
+   "status": "niepotwierdzone"
+  },
+  "WMI-BUD-2027-01-24-2027-02-01": {
+   "cena": 136,
+   "wylot": "2027-01-24",
+   "status": "niepotwierdzone"
+  },
+  "KRK-STO-2027-01-27-2027-02-01": {
+   "cena": 136,
+   "wylot": "2027-01-27",
+   "status": "niepotwierdzone"
+  },
+  "WAW-VCE-2027-01-25-2027-02-01": {
+   "cena": 137,
+   "wylot": "2027-01-25",
+   "status": "niepotwierdzone"
   }
  },
  "nieaktualne": {
   "WAW-AGP-2027-01-08-2027-01-14": "2026-12-28"
  },
  "serpapi": {
-  "2026-12": 3
+  "2026-12": 6
  }
 }
