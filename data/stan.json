@@ -1,0 +1,50 @@
+{
+ "wyslane": {
+  "KRK-AGP-2027-01-08-2027-01-15": {
+   "cena": 295,
+   "wylot": "2027-01-08",
+   "status": "potwierdzone"
+  },
+  "KRK-FAO-2027-03-13-2027-03-22": {
+   "cena": 327,
+   "wylot": "2027-03-13",
+   "status": "potwierdzone"
+  },
+  "KRK-VIE-2027-02-01-2027-02-07": {
+   "cena": 127,
+   "wylot": "2027-02-01",
+   "status": "niepotwierdzone"
+  },
+  "KRK-PRG-2027-02-01-2027-02-13": {
+   "cena": 127,
+   "wylot": "2027-02-01",
+   "status": "niepotwierdzone"
+  },
+  "KRK-MIL-2027-02-10-2027-02-14": {
+   "cena": 129,
+   "wylot": "2027-02-10",
+   "status": "niepotwierdzone"
+  },
+  "KRK-VCE-2027-01-12-2027-01-16": {
+   "cena": 130,
+   "wylot": "2027-01-12",
+   "status": "niepotwierdzone"
+  },
+  "KRK-BUD-2027-01-25-2027-01-31": {
+   "cena": 131,
+   "wylot": "2027-01-25",
+   "status": "niepotwierdzone"
+  },
+  "KRK-RBA-2027-01-09-2027-01-12": {
+   "cena": 368,
+   "wylot": "2027-01-09",
+   "status": "niepotwierdzone"
+  }
+ },
+ "nieaktualne": {
+  "WAW-AGP-2027-01-08-2027-01-14": "2026-12-28"
+ },
+ "serpapi": {
+  "2026-12": 3
+ }
+}
