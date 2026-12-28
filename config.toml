@@ -5,6 +5,11 @@ WAW = { nazwa = "Warszawa Chopina", dojazd = 100 }
 WMI = { nazwa = "Warszawa Modlin", dojazd = 120 }
 RZE = { nazwa = "Rzeszów", dojazd = 120 }
 KRK = { nazwa = "Kraków", dojazd = 160 }
+KTW = { nazwa = "Katowice", dojazd = 180 }
+WRO = { nazwa = "Wrocław", dojazd = 200 }
+POZ = { nazwa = "Poznań", dojazd = 190 }
+GDN = { nazwa = "Gdańsk", dojazd = 200 }
+BER = { nazwa = "Berlin", dojazd = 300 }
 
 [szukanie]
 miesiace_naprzod = 6
@@ -17,11 +22,27 @@ blisko = 250     # do 2500 km
 srednio = 700    # 2500-5000 km
 daleko = 2300    # powyżej 5000 km
 
+# Łączone bilety: Ty -> węzeł -> cel, dwa osobne bilety w obie strony.
+[przesiadki]
+wezly = ["MIL", "LON", "ROM", "BCN", "VIE", "BUD"]
+min_km = 2000            # tylko dalsze kierunki
+min_oszczednosc = 0.25   # co najmniej 25% taniej niż najlepszy pojedynczy bilet
+min_godz = 4             # minimalny zapas na przesiadkę
+max_godz = 36
+
+# Porównanie z typową ceną trasy (gdy jest wystarczająco danych).
+[okazje]
+min_rabat = 0.20        # co najmniej 20% taniej niż zwykle
+super_rabat = 0.40      # od 40% "super okazja" (może przekroczyć próg o połowę)
+min_dni_historii = 7    # od tylu dni typowa cena liczona jest z historii
+min_terminow = 6        # wcześniej: z tylu różnych terminów w jednym przebiegu
+dni_historii = 60
+
 # Wymarzone kierunki z własnym progiem (kod IATA miasta = cena). Przykład: TYO = 2800
 [marzenia]
 
 [weryfikacja]
 # Działa tylko z kluczem SERPAPI_KEY (darmowy plan: 250 zapytań/mies.)
-max_na_przebieg = 3
+max_na_przebieg = 4
 max_w_miesiacu = 240
 tolerancja = 0.15   # o ile cena w Google Flights może być wyższa od tej z cache

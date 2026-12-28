@@ -1,7 +1,16 @@
 # Okazje dla ekipy
 
-Dwa razy dziennie szuka tanich lotów w obie strony z LUZ/WAW/WMI/RZE/KRK,
+Dwa razy dziennie szuka tanich lotów w obie strony z LUZ, Warszawy, Modlina, Rzeszowa, Krakowa, Katowic, Wrocławia, Poznania, Gdańska i Berlina,
 wysyła alerty na Telegram i buduje stronę `public/index.html`.
+
+## Co jest okazją
+Cena w progu dla odległości **i** co najmniej 20% poniżej typowej ceny trasy (mediana z historii
+lub z bieżących terminów; przy weryfikacji - zakres z Google Flights). Od 40% to super okazja.
+Gdy brak danych o typowej cenie, decyduje sam próg. Ustawienia w `config.toml`.
+
+## Łączone bilety
+Start -> węzeł (MIL, LON, ROM, BCN, VIE, BUD) -> cel, jako dwa osobne bilety na to samo lotnisko węzła,
+z zapasem 4-36 h. Przewoźnik drugiego biletu nie odpowiada za spóźnienie pierwszego.
 
 ## Test bez kluczy
     python3 okazje.py --demo      # wymaga Pythona 3.11+, dane są zmyślone

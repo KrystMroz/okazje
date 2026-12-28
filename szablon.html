@@ -2,34 +2,108 @@
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Okazje dla ekipy</title>
 <style>
-:root{--bg:#f4f6f8;--card:#fff;--fg:#16202a;--mut:#5d6b78;--acc:#0b6bcb}
-@media(prefers-color-scheme:dark){:root{--bg:#10161d;--card:#1a232d;--fg:#e8edf2;--mut:#9aa8b5;--acc:#68b0ff}}
-body{margin:0 auto;max-width:640px;padding:16px;font:16px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
-h1{margin:0;font-size:1.5rem}small{color:var(--mut)}
-.f{display:flex;gap:8px;margin:14px 0}select,input{flex:1;min-width:0;padding:10px;font:inherit;border-radius:8px;border:1px solid var(--mut);background:var(--card);color:var(--fg)}
-article{background:var(--card);border-radius:12px;padding:14px;margin-bottom:10px}
-article b{font-size:1.1rem}.p{float:right;font-weight:700;color:var(--acc)}a{color:var(--acc)}
+:root{--bg:#f3f5f9;--card:#fff;--fg:#14202e;--mut:#5f6e80;--line:#dde3ec;--acc:#0b63c9;--ok:#157347;--hero:linear-gradient(135deg,#0b3d91,#0b7fc9 60%,#14a3a3)}
+@media(prefers-color-scheme:dark){:root{--bg:#0d131b;--card:#17202b;--fg:#e8eef5;--mut:#98a8ba;--line:#283545;--acc:#6db5ff;--ok:#5fd39a}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+header{background:var(--hero);color:#fff;padding:28px 16px 22px}
+.w{max-width:1040px;margin:0 auto}h1{margin:0;font-size:1.8rem}header p{margin:4px 0 0;opacity:.9;font-size:.9rem}
+main{max-width:1072px;margin:0 auto;padding:14px 16px 40px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
+button,select,input{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+button{cursor:pointer}.chips button{white-space:nowrap;border-radius:99px}
+.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:6px 0 10px}.f>*{min-width:0;width:100%}
+#n{color:var(--mut);font-size:.9rem;margin:0 0 10px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.top{display:flex;justify-content:space-between;gap:12px}h2{margin:0;font-size:1.25rem}.sub{color:var(--mut);font-size:.88rem}
+.price{font-size:1.5rem;font-weight:800;color:var(--acc);white-space:nowrap;text-align:right}.price small{display:block;font:400 .75rem system-ui;color:var(--mut)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;font-size:.8rem}.tags span{border:1px solid var(--line);border-radius:99px;padding:2px 9px}
+.tags .ok{color:var(--ok);border-color:var(--ok)}
+.act{display:flex;gap:8px;margin-top:auto}.act>*{flex:1;text-align:center;border-radius:10px;padding:9px}
+details{font-size:.88rem}summary{cursor:pointer;color:var(--acc)}.warn{font-size:.85rem;border-left:3px solid #d9822b;padding-left:8px}
+.links{display:flex;flex-wrap:wrap;gap:12px;font-size:.88rem}a{color:var(--acc)}
+.act a{background:var(--acc);color:var(--bg);text-decoration:none;font-weight:600}
 </style></head><body>
-<h1>✈️ Okazje dla ekipy</h1><small>Aktualizacja: __STAMP__</small>
-<div class="f"><select id="o" aria-label="Lotnisko"><option value="">Każde lotnisko</option></select>
-<input id="m" type="number" inputmode="numeric" aria-label="Budżet" placeholder="Budżet (zł)"></div>
+<header><div class="w"><h1>✈️ Okazje dla ekipy</h1><p>Loty w obie strony · aktualizacja: __STAMP__</p></div></header>
+<main>
+<div class="chips" id="chips"></div>
+<div class="f">
+<select id="month" aria-label="Miesiąc"><option value="">Każdy miesiąc</option></select>
+<select id="len" aria-label="Długość"><option value="">Każda długość</option><option value="3-4">Krótko (3–4 noce)</option><option value="5-9">Tydzień (5–9)</option><option value="10-99">Dłużej (10+)</option></select>
+<select id="sort" aria-label="Sortowanie"><option value="ocena">Najlepsze okazje</option><option value="razem">Najtańsze z dojazdem</option><option value="wylot">Najbliższy termin</option></select>
+<select id="type" aria-label="Rodzaj"><option value="">Wszystkie okazje</option><option value="super">🔥 Super okazje</option><option value="weekend">Wypady weekendowe</option><option value="przez">🔀 Łączone bilety</option></select>
+<input id="max" type="number" inputmode="numeric" aria-label="Budżet" placeholder="Budżet (zł)">
+</div>
+<div class="f"><select id="ppl" aria-label="Liczba osób"><option value="1">1 osoba</option><option value="2">2 osoby</option><option value="3">3 osoby</option><option value="4">4 osoby</option><option value="5">5 osób</option><option value="6">6 osób</option></select></div>
+<p id="n" aria-live="polite"></p>
 <div id="list"></div>
+</main>
 <script>
-const D=__DATA__, o=document.getElementById('o'), m=document.getElementById('m'), list=document.getElementById('list');
+const D=__DATA__, $=id=>document.getElementById(id);
 const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
-[...new Set(D.map(d=>d.skad_nazwa))].forEach(n=>o.append(el('option',n)));
+const regions=new Intl.DisplayNames(['pl'],{type:'region'});
+const country=c=>/^[A-Z]{2}$/.test(c||'')?String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt()))+' '+regions.of(c):'';
+const day=s=>new Date(s+'T12:00').toLocaleDateString('pl-PL',{weekday:'short',day:'numeric',month:'short'});
+const link=(t,h)=>{const a=el('a',t);a.href=h;a.target='_blank';a.rel='noopener';return a};
+let origin='';
+['',...new Set(D.map(d=>d.skad_nazwa))].forEach(n=>{
+  const b=el('button',n||'Wszystkie lotniska');b.setAttribute('aria-pressed',n==='');
+  b.onclick=()=>{origin=n;[...$('chips').children].forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
+  $('chips').append(b);
+});
+[...new Set(D.map(d=>d.wylot.slice(0,7)))].sort().forEach(m=>{
+  const o=el('option',new Date(m+'-15').toLocaleDateString('pl-PL',{month:'long',year:'numeric'}));o.value=m;$('month').append(o);
+});
+function share(d,b){
+  const text=d.skad_nazwa+' → '+d.dokad+': '+d.cena+' zł w dwie strony, '+d.wylot+' – '+d.powrot+(d.odcinki?'\nPrzez '+d.przez+' (dwa osobne bilety)'+d.odcinki.map(o=>'\n'+o.skad+'–'+o.cel+' '+o.cena+' zł '+o.link).join(''):d.link?'\n'+d.link:'');
+  if(navigator.share)navigator.share({text}).catch(()=>{});
+  else navigator.clipboard.writeText(text).then(()=>b.textContent='Skopiowano',()=>b.textContent='Nie udało się');
+}
 function draw(){
-  list.replaceChildren();
-  const r=D.filter(d=>(!o.value||d.skad_nazwa===o.value)&&(!m.value||d.razem<=+m.value));
-  if(!r.length)list.append(el('p','Brak okazji dla tych filtrów.'));
-  for(const d of r){
-    const a=el('article');
-    a.append(el('span',d.cena+' zł','p'),el('b',d.skad_nazwa+' → '+d.dokad),
-      el('div',d.wylot+' – '+d.powrot+' · '+d.noce+' nocy · '+(d.przesiadki?'przesiadki: '+d.przesiadki:'bezpośrednio')),
-      el('small','z dojazdem ok. '+d.razem+' zł · '+(d.status==='potwierdzone'?'✅ sprawdzone':'⚠️ z cache')));
-    if(d.link.startsWith('https://')){const l=el('a',' · Zobacz lot');l.href=d.link;l.target='_blank';l.rel='noopener';a.append(l)}
-    list.append(a);
+  const [lo,hi]=($('len').value||'0-999').split('-').map(Number), key=$('sort').value;
+  const r=D.filter(d=>(!origin||d.skad_nazwa===origin)&&(!$('month').value||d.wylot.startsWith($('month').value))
+    &&(!$('type').value||d[$('type').value])&&d.noce>=lo&&d.noce<=hi&&(!$('max').value||d.razem<=+$('max').value))
+    .sort((a,b)=>key==='ocena'?b.ocena-a.ocena:key==='razem'?a.razem-b.razem:a.wylot.localeCompare(b.wylot));
+  const groups=new Map();
+  for(const d of r){if(!groups.has(d.kod))groups.set(d.kod,[]);groups.get(d.kod).push(d)}
+  $('n').textContent='Kierunki: '+groups.size+' · oferty: '+r.length;
+  $('list').replaceChildren();
+  if(!r.length)$('list').append(el('p','Brak okazji dla tych filtrów.'));
+  for(const [d,...more] of groups.values()){
+    const card=el('article'), top=el('div','','top'), left=el('div'), price=el('div',d.cena+' zł','price');
+    left.append(el('h2',d.dokad),el('div',country(d.kraj),'sub'),el('div','z: '+d.skad_nazwa,'sub'));
+    price.append(el('small','z dojazdem ok. '+d.razem+' zł'));
+    top.append(left,price);
+    const tags=el('div','','tags');
+    if(d.rabat>0){const t=el('span',(d.super?'🔥 ':'')+d.rabat+'% taniej niż zwykle','ok');t.title='Zwykle ok. '+d.zwykle+' zł';tags.append(t)}
+    if(d.oszczednosc>0)tags.append(el('span',d.oszczednosc+'% taniej niż jeden bilet','ok'));
+    if(d.weekend)tags.append(el('span','weekend'));
+    tags.append(el('span',d.noce+' nocy'),el('span',d.odcinki?'przez '+d.przez:d.przesiadki?'przesiadki: '+d.przesiadki:'bezpośrednio'),
+      el('span',d.status==='potwierdzone'?'✓ sprawdzone':'cena z cache',d.status==='potwierdzone'?'ok':''));
+    const act=el('div','','act');
+    if(d.link.startsWith('https://')){const a=el('a','Zobacz lot');a.href=d.link;a.target='_blank';a.rel='noopener';act.append(a)}
+    const s=el('button','Wyślij ekipie');s.onclick=()=>share(d,s);act.append(s);
+    card.append(top,el('div',day(d.wylot)+' → '+day(d.powrot)),tags);
+    if(d.odcinki){
+      card.append(el('div','Przez: '+d.przez+'. Dwa osobne bilety: spóźnienie na przesiadkę jest na Twoje ryzyko, a bagaż odbierasz i nadajesz ponownie.','warn'));
+      d.odcinki.forEach((o,i)=>{const row=el('div','Bilet '+(i+1)+': '+o.skad+'–'+o.cel+', '+day(o.wylot)+' / '+day(o.powrot)+', '+o.cena+' zł ','sub');
+        if(o.link.startsWith('https://'))row.append(link('zobacz',o.link));card.append(row)});
+    }
+    const people=+$('ppl').value;
+    if(people>1)card.append(el('div','Ekipa ('+people+' os.): ok. '+d.razem*people+' zł z dojazdem, bez noclegów','sub'));
+    const links=el('div','','links'), q=encodeURIComponent(d.dokad);
+    const stay=d.odcinki?d.odcinki[1]:d;
+    links.append(link('🛏 Noclegi','https://www.booking.com/searchresults.html?ss='+q+'&checkin='+stay.wylot+'&checkout='+stay.powrot+'&group_adults='+people),
+      link('🗺 Co zobaczyć','https://pl.wikivoyage.org/w/index.php?search='+q));
+    card.append(links);
+    if(more.length){const det=el('details');det.append(el('summary','Inne opcje: '+more.length));
+      for(const x of more){const row=el('div',x.skad_nazwa+', '+day(x.wylot)+' → '+day(x.powrot)+': '+x.cena+' zł ');
+        if(x.link.startsWith('https://'))row.append(link('zobacz',x.link));det.append(row)}
+      card.append(det)}
+    card.append(act);
+    $('list').append(card);
   }
 }
-o.onchange=m.oninput=draw;draw();
+['ppl','type','month','len','sort','max'].forEach(i=>$(i).oninput=draw);draw();
 </script></body></html>
